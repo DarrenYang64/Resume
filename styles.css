@@ -52,6 +52,17 @@ nav {
   display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.2rem);
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
 }
+.header-actions { display: flex; align-items: center; gap: clamp(0.8rem, 1.8vw, 1.6rem); }
+.language-switcher {
+  display: inline-flex; padding: 3px; border: 1px solid var(--ink); background: var(--paper);
+}
+.language-switcher button {
+  min-width: 34px; min-height: 34px; padding: 0.35rem 0.5rem; border: 0;
+  background: transparent; color: var(--ink); cursor: pointer; font: inherit;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em;
+}
+.language-switcher button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.language-switcher button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 nav > a:not(.nav-contact) { position: relative; }
 nav > a:not(.nav-contact)::after {
   content: ""; position: absolute; left: 0; bottom: -0.35rem; width: 100%; height: 2px;
@@ -334,6 +345,7 @@ nav > a:not(.nav-contact):hover::after { transform: scaleX(1); transform-origin:
 @media (max-width: 820px) {
   .site-header { height: 68px; }
   nav a:not(.nav-contact) { display: none; }
+  .header-actions { gap: 0.65rem; }
   .hero { min-height: auto; padding-top: 4.5rem; grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(5rem, 20vw, 8.2rem); }
   .portrait-stage { width: min(88%, 560px); min-height: 580px; margin: 2rem auto 2.5rem; }
@@ -357,9 +369,8 @@ nav > a:not(.nav-contact):hover::after { transform: scaleX(1); transform-origin:
 
 @media (max-width: 560px) {
   .brand-copy, .nav-contact { display: none; }
-  .site-header::after {
-    content: "APAC COMMERCIAL"; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em;
-  }
+  nav { display: none; }
+  .language-switcher button { min-width: 32px; min-height: 32px; }
   .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
   .hero h1 { font-size: 24vw; }
   .hero-statement { font-size: 1.3rem; }
@@ -376,6 +387,20 @@ nav > a:not(.nav-contact):hover::after { transform: scaleX(1); transform-origin:
   .community-metrics div { min-height: 160px; }
   .language-row { display: grid; gap: 0.15rem; }
   .footer-bottom { grid-template-columns: 1fr; }
+}
+
+html[lang="zh-Hant"] body,
+html[lang="ja"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Noto Sans JP", "PingFang TC", "Hiragino Sans", sans-serif;
+}
+
+html[lang="zh-Hant"] h1,
+html[lang="zh-Hant"] h2,
+html[lang="zh-Hant"] h3,
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3 {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
