@@ -15,6 +15,11 @@ assets/
   favicon.svg
   meetup-cover.webp
   meetup-organizer.webp
+  references/
+    darren-yang-recommendation-english.pdf
+    darren-yang-recommendation-japanese.pdf
+    recommendation-english-preview.jpg
+    recommendation-japanese-preview.jpg
 ```
 
 ## 用 GitHub 網頁介面部署
@@ -50,7 +55,7 @@ https://你的GitHub帳號.github.io/
 
 ## 從舊版更新成三語版
 
-只需要把新版的 `index.html` 與 `styles.css` 上傳到 repository 最外層，覆蓋同名檔案並 Commit。圖片不需要重新上傳。
+如果只更新三語文字，覆蓋 `index.html` 與 `styles.css` 即可。若加入推薦信區塊，還要將 `assets/references` 資料夾一起上傳。
 
 ## 注意
 
